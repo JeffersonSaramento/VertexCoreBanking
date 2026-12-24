@@ -1,17 +1,16 @@
 # Vertex Core Banking API
 
-> Status: Em desenvolvimento
+> Status: In development
 
-API RESTful de core bancário construída com Java, Spring Boot, PostgreSQL e Docker.
+RESTful core banking API built with Java, Spring Boot, PostgreSQL, and Docker.
 
-## Stack
+## Tech Stack
 - Java & Spring Boot
 - Spring Data JPA
 - PostgreSQL
-- Flyway (migrations)
 - Docker & Docker Compose
 
-## Como executar (em breve)
-1. Copie `.env.example` para `.env`
-2. Execute `docker compose up -d`
-3. Rode a aplicação via Maven (`./mvnw spring-boot:run`)
+## How to Run (Coming Soon)
+1. Copy `.env.example` to `.env`
+2. Run `docker compose up -d`
+3. Start the application using Maven (`./mvnw spring-boot:run`)
