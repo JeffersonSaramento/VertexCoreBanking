@@ -10,7 +10,15 @@ RESTful core banking API built with Java, Spring Boot, PostgreSQL, and Docker.
 - PostgreSQL
 - Docker & Docker Compose
 
-## How to Run (Coming Soon)
-1. Copy `.env.example` to `.env`
-2. Run `docker compose up -d`
-3. Start the application using Maven (`./mvnw spring-boot:run`)
+## Implemented Features
+- **Products:** full CRUD operations (`GET`, `POST`, `PUT`, `DELETE`)
+
+## Roadmap
+- Custom exception handling for product operations
+- User management and core banking flows (accounts & transfers)
+- Input validation and automated tests
+
+## How to Run (Local)
+1. Start the database and API containers:
+   ```bash
+   docker compose up -d --build

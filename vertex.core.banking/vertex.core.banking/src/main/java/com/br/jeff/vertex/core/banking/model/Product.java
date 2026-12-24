@@ -6,11 +6,12 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.UUID;
 
 @Entity
-@Table(name = "users")
+@Table(name = "products")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -33,7 +34,7 @@ public class Product {
     private String category;
 
     @Column(name = "price", nullable = false)
-    private Double price = 0.00;
+    private BigDecimal price = BigDecimal.ZERO;
 
     @Column(name = "currency", nullable = false, length = 3)
     private String currency = "BRL";
@@ -50,9 +51,9 @@ public class Product {
     @Column(name = "updated_at", nullable = false)
     private Timestamp updated_at;
 
-    @PrePersist // É chamado a primeira vez que e criado o objeto para deixar os valores de created e updated nao nulos
+    @PrePersist // this function is called on first create, for set a time in created_at and updated_at
     protected void onCreate() {
-        Timestamp now = new Timestamp(System.currentTimeMillis()); // Pega o time stamp de agora para substituir se preciso
+        Timestamp now = new Timestamp(System.currentTimeMillis()); // take time for to replace created_at and updated_at if necessary
         if (this.created_at == null) {
             this.created_at = now;
         }
@@ -60,9 +61,9 @@ public class Product {
             this.updated_at = now;
         }
     }
-    @PreUpdate // É chamado assim quando algum valor e alterado, na pratica com put ou patch no metodo Http
+    @PreUpdate // This function is called if any change in variables, in patch ou put (Method http)
     protected void onUpdate() {
-        this.updated_at = new Timestamp(System.currentTimeMillis()); // Pega o time stamp de agora para substituir se preciso
+        this.updated_at = new Timestamp(System.currentTimeMillis()); // take time for to replace created_at and updated_at if necessary
     }
 }
 /*
