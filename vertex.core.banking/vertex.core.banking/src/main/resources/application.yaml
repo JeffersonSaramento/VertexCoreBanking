@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/vertex_core_banking}
+    username: ${SPRING_DATASOURCE_USERNAME:vertex}
+    password: ${SPRING_DATASOURCE_PASSWORD:vertex123}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  flyway:
+    enabled: false
