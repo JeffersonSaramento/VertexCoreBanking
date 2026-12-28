@@ -37,9 +37,7 @@ public class ProductController {
     }
     @GetMapping("/name/{name}")
     @ResponseStatus(HttpStatus.OK)
-    public List<ProductResponse> findByName(@PathVariable String name){
-        return productService.findByName(name);
-    }
+    public List<ProductResponse> findByName(@PathVariable String name){return productService.findByName(name);}
     @GetMapping("/category/{category}")
     @ResponseStatus(HttpStatus.OK)
     public List<ProductResponse> findByCategory(@PathVariable String category){

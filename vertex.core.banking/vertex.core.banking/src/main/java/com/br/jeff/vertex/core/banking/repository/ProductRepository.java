@@ -13,6 +13,4 @@ public interface ProductRepository extends JpaRepository<Product, UUID> {
     List<Product> findByActiveTrue();
     List<Product> findByActiveFalse();
     Optional<Product> findByCodeIgnoreCase(String code);
-
-    UUID id(UUID id);
 }

@@ -36,8 +36,8 @@ public class User {
     @Column(name = "role", nullable = false, length = 30)
     private String role = "CUSTOMER";
 
-    @Column(name = "status", nullable = false, length = 20)
-    private String status = "ACTIVE";
+    @Column(name = "status", nullable = false)
+    private boolean status = true;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private Timestamp createdAt;
@@ -53,12 +53,6 @@ public class User {
         }
         if (this.updatedAt == null) {
             this.updatedAt = now;
-        }
-        if (this.role == null) {
-            this.role = "CUSTOMER";
-        }
-        if (this.status == null) {
-            this.status = "ACTIVE";
         }
     }
 
