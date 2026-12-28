@@ -6,20 +6,20 @@ RESTful core banking API built with Java, Spring Boot, PostgreSQL, and Docker.
 
 ## Tech Stack
 - Java & Spring Boot
-- Spring Data JPA & Bean Validation
-- Lombok
+- Spring Data JPA & Bean Validation (`@Valid`)
+- Spring Security & Lombok
 - PostgreSQL
 - Docker & Docker Compose
 
 ## Implemented Features
-- **Products:** full CRUD operations (`GET`, `POST`, `PUT`, `DELETE`)
-- **Users:** entity, DTOs, and initial service/mapping (`findAll`, `createUser`)
+- **Products:** full CRUD operations (`GET`, `POST`, `PUT`, `DELETE`) with `ProductMapper` DTO conversions
+- **Users:** CRUD operations (`GET` with active/inactive/name/id filters, `POST`, `PUT`, soft `DELETE`), `document_number` mapping fix, and `UserMapper` DTO conversions
+- **Exception Handling:** centralized `@RestControllerAdvice` (`GlobalExceptionHandler`), standardized `ErrorResponse` DTO, and domain exceptions (`ResourceNotFoundException`, `ConflictException`, `BusinessException`)
 
 ## Roadmap
-- Custom exception handling for product and user operations
-- Complete user management (`PUT`, `DELETE`, status filters, password hashing)
+- Password hashing enforcement on user creation/update
 - Core banking flows (accounts & transfers)
-- Input validation (`@Valid`) and automated tests
+- Automated integration and unit tests
 
 ## How to Run (Local)
 1. Start the database and API containers:
