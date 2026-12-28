@@ -22,25 +22,22 @@ public class UserController {
     //  =========================== GET
 
     @GetMapping
-    @ResponseStatus(HttpStatus.OK)
-    public List<UserResponse> findAll(){
+    public List<UserResponse> findAll() {
         return userService.findAll();
     }
     @GetMapping("/active")
-    @ResponseStatus(HttpStatus.OK)
     public List<UserResponse> findByActive(){
         return userService.findByActive();
     }
     @GetMapping("/deactivate")
-    @ResponseStatus(HttpStatus.OK)
     public List<UserResponse> findByDeactivate(){
         return userService.findByDeactivate();
     }
     @GetMapping("/name/{name}")
-    @ResponseStatus(HttpStatus.OK)
-    public List<UserResponse> findByName(@PathVariable String name){return userService.findByName(name);}
+    public List<UserResponse> findByName(@PathVariable String name) {
+        return userService.findByName(name);
+    }
     @GetMapping("/id/{id}")
-    @ResponseStatus(HttpStatus.OK)
     public UserResponse findById(@PathVariable UUID id){
         return userService.findById(id);
     }
@@ -48,12 +45,26 @@ public class UserController {
     //  =========================== POST
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<UserResponse> create(@Valid @RequestBody UserRequest request) {
         UserResponse response = userService.createUser(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     //  =========================== PUT
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UserResponse> update(@Valid @RequestBody UserRequest request, @PathVariable UUID id) {
+        UserResponse response = userService.update(request, id);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
     //  =========================== REMOVE
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void desactivate(@PathVariable UUID id){
+        userService.desactivate(id);
+    }
+
+
 }

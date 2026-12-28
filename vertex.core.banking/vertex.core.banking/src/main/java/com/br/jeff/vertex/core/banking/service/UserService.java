@@ -1,10 +1,11 @@
 package com.br.jeff.vertex.core.banking.service;
 
-import com.br.jeff.vertex.core.banking.dto.ProductRequest;
-import com.br.jeff.vertex.core.banking.dto.ProductResponse;
+
 import com.br.jeff.vertex.core.banking.dto.UserRequest;
 import com.br.jeff.vertex.core.banking.dto.UserResponse;
-import com.br.jeff.vertex.core.banking.model.Product;
+import com.br.jeff.vertex.core.banking.exception.ConflictException;
+import com.br.jeff.vertex.core.banking.exception.ResourceNotFoundException;
+import com.br.jeff.vertex.core.banking.mapper.UserMapper;
 import com.br.jeff.vertex.core.banking.model.User;
 import com.br.jeff.vertex.core.banking.repository.UserRepository;
 import lombok.AllArgsConstructor;
@@ -20,25 +21,13 @@ public class UserService {
 
     private final UserRepository userRepository;
 
-    public UserResponse toResponse(User user) {
-        UserResponse response = new UserResponse();
-        response.setId(user.getId());
-        response.setFullName(user.getFullName());
-        response.setEmail(user.getEmail());
-        response.setRole(user.getRole());
-        response.setStatus(user.isStatus() ? "ACTIVE" : "INACTIVE");
-        response.setCreatedAt(user.getCreatedAt());
-        response.setUpdatedAt(user.getUpdatedAt());
-        return response;
-    }
-
     //  =========================== GET
 
     @Transactional(readOnly = true)
     public List<UserResponse> findAll() {
         return userRepository.findAll()
                 .stream()
-                .map(this::toResponse)
+                .map(UserMapper::toResponse)
                 .toList();
     }
 
@@ -46,7 +35,7 @@ public class UserService {
     public List<UserResponse> findByActive(){
         return userRepository.findByStatusTrue()
                 .stream()
-                .map(this::toResponse)
+                .map(UserMapper::toResponse)
                 .toList();
     }
 
@@ -54,7 +43,7 @@ public class UserService {
     public List<UserResponse> findByDeactivate(){
         return userRepository.findByStatusFalse()
                 .stream()
-                .map(this::toResponse)
+                .map(UserMapper::toResponse)
                 .toList();
     }
 
@@ -62,15 +51,15 @@ public class UserService {
     @Transactional(readOnly = true)
     public UserResponse findById(UUID id){
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found " + id));
-        return toResponse(user);
+                .orElseThrow(() -> new ResourceNotFoundException("User not found " + id));
+        return UserMapper.toResponse(user);
     }
 
     @Transactional(readOnly = true)
     public List<UserResponse> findByName(String name){
         return userRepository.findByFullNameContainingIgnoreCase(name)
                 .stream()
-                .map(this::toResponse)
+                .map(UserMapper::toResponse)
                 .toList();
     }
 
@@ -78,26 +67,43 @@ public class UserService {
 
     @Transactional
     public UserResponse createUser(UserRequest request) {
+        if (userRepository.existsByEmail(request.getEmail())) {
+            throw new ConflictException("Email already registered: " + request.getEmail());
+        }
+        if (userRepository.existsByNumber(request.getDocument_number())) {
+            throw new ConflictException("Document already registered: " + request.getDocument_number());
+        }
         User user = new User();
         user.setEmail(request.getEmail());
         user.setFullName(request.getNome());
         user.setPasswordHash(request.getPassword_hash());
         user.setNumber(request.getDocument_number());
 
-        User saved = userRepository.save(user);
+        userRepository.save(user);
 
-        UserResponse response = new UserResponse();
-        response.setId(saved.getId());
-        response.setFullName(saved.getFullName());
-        response.setEmail(saved.getEmail());
-        response.setNumber(saved.getNumber());
-        response.setRole(saved.getRole());
-        response.setCreatedAt(saved.getCreatedAt());
-
-        return response;
+        return UserMapper.toResponse(user);
     }
 
     //  =========================== PUT
 
+    public UserResponse update(UserRequest request, UUID id){
+        User user = userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("User not found " + id));
+        user.setEmail(request.getEmail());
+        user.setFullName(request.getNome());
+        user.setPasswordHash(request.getPassword_hash());
+        user.setNumber(request.getDocument_number());
+
+        userRepository.save(user);
+
+        return UserMapper.toResponse(user);
+
+    }
+
     //  =========================== Remove
+
+    public void desactivate(UUID id){
+        User user = userRepository.findById(id) .orElseThrow(() -> new ResourceNotFoundException("User not found " + id));
+        user.setStatus(false);
+        userRepository.save(user);
+    }
 }
