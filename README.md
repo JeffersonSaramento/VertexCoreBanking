@@ -1,27 +1,41 @@
-# Vertex Core Banking API
+# Vertex Core Banking
 
-> Status: In development
+A REST API built with Java and Spring Boot to practice domain modeling, layered architecture, PostgreSQL persistence, and endpoint documentation in the context of a banking system.
 
-RESTful core banking API built with Java, Spring Boot, PostgreSQL, and Docker.
+## Project Status
+
+Actively under development.
+
+- [x] Initial layered architecture (`config`, `controller`, `dto`, `exception`, `mapper`, `model`, `repository`, `service`)
+- [x] `Account` module (core flow integrated and persisted in PostgreSQL)
+- [x] Interactive documentation with Swagger / OpenAPI
+- [ ] Final fix on the `PUT` endpoint for `Account` (in progress)
+- [ ] Unit and integration tests
 
 ## Tech Stack
-- Java & Spring Boot
-- Spring Data JPA & Bean Validation (`@Valid`)
-- Spring Security & Lombok
-- PostgreSQL
-- Docker & Docker Compose
 
-## Implemented Features
-- **Products:** full CRUD operations (`GET`, `POST`, `PUT`, `DELETE`) with `ProductMapper` DTO conversions
-- **Users:** CRUD operations (`GET` with active/inactive/name/id filters, `POST`, `PUT`, soft `DELETE`), `document_number` mapping fix, and `UserMapper` DTO conversions
-- **Exception Handling:** centralized `@RestControllerAdvice` (`GlobalExceptionHandler`), standardized `ErrorResponse` DTO, and domain exceptions (`ResourceNotFoundException`, `ConflictException`, `BusinessException`)
+- **Java 21**
+- **Spring Boot**
+- **Spring Data JPA**
+- **PostgreSQL**
+- **Swagger / OpenAPI**
+- **Maven**
 
-## Roadmap
-- Password hashing enforcement on user creation/update
-- Core banking flows (accounts & transfers)
-- Automated integration and unit tests
+## Architecture & Design Decisions
 
-## How to Run (Local)
-1. Start the database and API containers:
+The project follows a separation of concerns across layers to keep the codebase readable and maintainable as the domain grows:
+
+- `config`: application configurations (including security)
+- `controller`: HTTP request and response handling
+- `service`: business logic and transaction management (`@Transactional`)
+- `repository`: data access via Spring Data JPA
+- `dto`: input/output contracts (avoiding exposing entities directly)
+- `mapper`: conversion between entities and DTOs
+- `exception`: centralized error handling (`GlobalExceptionHandler`)
+- `model`: domain entities
+
+## Running Locally
+
+1. Clone the repository:
    ```bash
-   docker compose up -d --build
+   git clone [https://github.com/JeffersonSaramento/VertexCoreBanking.git](https://github.com/JeffersonSaramento/VertexCoreBanking.git)

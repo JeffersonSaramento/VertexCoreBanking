@@ -16,7 +16,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class ProductService {
-    private final ProductRepository productRepository; // this variable used for Connexion Postgres
+    private final ProductRepository productRepository;
 
     //  =========================== GET
 

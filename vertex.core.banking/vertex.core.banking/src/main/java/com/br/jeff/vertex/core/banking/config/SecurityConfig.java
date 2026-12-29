@@ -6,7 +6,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
-public class SecurityConfig {
+public class SecurityConfig { //Doors open in Http
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
